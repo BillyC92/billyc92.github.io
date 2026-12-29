@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#dbe6ff">
+<meta name="description" content="Beat the course, add a trap and send it back. A one-tap iPhone game by Treblyn.">
+<meta property="og:title" content="Make It Worse">
+<meta property="og:description" content="Think you can beat it? Tap to switch sides. Add a trap and send it back.">
+<meta property="og:image" content="https://billyc92.github.io/make-it-worse/icon.png">
+<title>Make It Worse · Your turn</title>
+<link rel="icon" href="../icon.png">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #dbe6ff; color: #1a2036; font: 17px/1.45 -apple-system, BlinkMacSystemFont, sans-serif }
+main { width: min(100% - 40px, 420px); margin: auto; padding: clamp(24px, 7vh, 68px) 0 32px; text-align: center }
+img { width: 88px; border: 4px solid; border-radius: 21px; box-shadow: 0 5px; transform: rotate(-4deg) }
+h1, h2, .button { font-family: "Gill Sans Ultra Bold", "Arial Black", sans-serif; font-weight: 900 }
+h1 { font-size: 33px; line-height: 1.1; margin: 22px 0 10px }
+h2 { font-size: 19px; margin: 0 0 8px }
+p { margin: 8px 0 20px }
+.button { display: block; width: 100%; border: 4px solid #1a2036; border-radius: 12px; box-shadow: 0 5px #1a2036; background: white; color: inherit; font-size: 17px; line-height: 1.25; padding: 15px 10px; text-decoration: none; cursor: pointer }
+.primary { background: #ffcf40; margin-bottom: 20px }
+.button:active { transform: translateY(4px); box-shadow: 0 1px #1a2036 }
+section { margin-top: 30px; padding: 22px; background: #fff; border: 3px solid; border-radius: 16px; text-align: left }
+section p, footer { font-size: 15px }
+section p:last-child { margin-bottom: 0 }
+footer { margin-top: 24px }
+a { color: #34406b }
+#status { font-weight: 700; margin: 16px 0 0 }
+textarea { width: 100%; font: 14px monospace }
+[hidden] { display: none }
+</style>
+</head>
+<body>
+<main>
+<img src="../icon.png" alt="">
+<h1>Make It Worse</h1>
+<p id="intro">Beat the course, add a trap and send it back. Tap to switch sides.</p>
+<a hidden id="play" class="button primary">Open my challenge</a>
+<a class="button" href="https://apps.apple.com/app/id6852739077">Get it on the App Store</a>
+<section id="instructions">
+<h2>Joining a test?</h2>
+<p>If the game isn't on the App Store yet, ask the friend who sent you this for a TestFlight invite.</p>
+<div id="resume" hidden>
+<h2>After installing</h2>
+<p>Come back to this page and tap <strong>Open my challenge</strong>. If that doesn't work, copy the challenge below and tap <strong>Paste</strong> on the game's home screen.</p>
+<button type="button" id="copy" class="button">Copy challenge</button>
+<p id="status" role="status"></p>
+<textarea hidden readonly id="manual" aria-label="Challenge to copy"></textarea>
+</div>
+</section>
+<footer><a href="../privacy.html">Privacy policy</a> · <a href="mailto:billy@treblyn.co.uk">Contact Treblyn</a></footer>
+</main>
+<script>
+const byID = id => document.getElementById(id);
+function showChallenge() {
+  const payload = location.hash.slice(1);
+  const valid = payload.length <= 8100 && /^c=[A-Za-z0-9_-]{1,8000}(&r=[0-9]+-[0-9]+)?(&g=[0-9]+-[0-9]+)?$/.test(payload);
+  byID('play').hidden = byID('resume').hidden = !valid;
+  byID('status').textContent = '';
+  byID('manual').hidden = true;
+  byID('manual').value = '';
+  if (!valid) {
+    byID('play').removeAttribute('href');
+    byID('intro').textContent = payload ? 'This challenge link looks incomplete. Ask your friend to send it again.' : 'Beat the course, add a trap and send it back. Tap to switch sides.';
+    return;
+  }
+  const link = 'makeitworse://go?' + payload;
+  byID('intro').textContent = 'A friend has challenged you. Think you can beat them?';
+  byID('play').href = link;
+  byID('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      byID('status').textContent = 'Copied. Open Make It Worse and tap Paste.';
+    } catch {
+      const field = byID('manual');
+      field.value = link;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      byID('status').textContent = 'Copy the selected link, then tap Paste in the game.';
+    }
+  };
+}
+window.addEventListener('hashchange', showChallenge);
+showChallenge();
+</script>
+</body>
+</html>
