@@ -130,15 +130,12 @@ footer a { color: #34406b; text-underline-offset: 3px }
     <div class="actions">
       <a hidden id="play" class="button primary">Open my challenge <span class="arrow" aria-hidden="true">→</span></a>
       <a id="store" class="button primary" href="https://apps.apple.com/app/id6852739077">Get it on the App Store <span class="arrow" aria-hidden="true">↗</span></a>
-      <details id="help">
-        <summary id="helpTitle">Joining a test?</summary>
-        <p>If the game isn't on the App Store yet, ask your friend for a TestFlight invite.</p>
-        <div id="resume" hidden>
-          <p>After installing, return here and tap <strong>Open my challenge</strong>. If that doesn’t work, copy the challenge and tap <strong>Paste</strong> on the home screen.</p>
-          <button type="button" id="copy" class="button">Copy challenge</button>
-          <p id="status" role="status"></p>
-          <textarea hidden readonly id="manual" aria-label="Challenge to copy"></textarea>
-        </div>
+      <details id="help" hidden>
+        <summary>Need help opening your challenge?</summary>
+        <p>After installing, return here and tap <strong>Open my challenge</strong>. If that doesn’t work, copy the challenge and tap <strong>Paste</strong> on the home screen.</p>
+        <button type="button" id="copy" class="button">Copy challenge</button>
+        <p id="status" role="status"></p>
+        <textarea hidden readonly id="manual" aria-label="Challenge to copy"></textarea>
       </details>
     </div>
   </div>
@@ -156,9 +153,8 @@ const byID = id => document.getElementById(id);
 function showChallenge() {
   const payload = location.hash.slice(1);
   const valid = payload.length <= 8100 && /^c=[A-Za-z0-9_-]{1,8000}(&r=[0-9]+-[0-9]+)?(&g=[0-9]+-[0-9]+)?$/.test(payload);
-  byID('play').hidden = byID('resume').hidden = !valid;
+  byID('play').hidden = byID('help').hidden = !valid;
   byID('store').classList.toggle('primary', !valid);
-  byID('helpTitle').textContent = valid ? 'Need help opening your challenge?' : 'Joining a test?';
   byID('help').open = false;
   byID('status').textContent = '';
   byID('manual').hidden = true;
