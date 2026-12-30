@@ -69,6 +69,7 @@ h1 span:last-child { color: var(--yellow); font-size: 1.18em }
 .button:hover { transform: translateY(-2px); box-shadow: 0 8px var(--ink) }
 .button:active { transform: translateY(4px); box-shadow: 0 2px var(--ink) }
 .button + .button { margin-top: 18px }
+#install { margin: 18px 0 0; text-align: center; font-size: 16px; line-height: 1.4; font-weight: 650; text-wrap: balance }
 .arrow { font: bold 24px/1 system-ui }
 details { margin-top: 24px; font-size: 16px }
 summary { font-weight: 750; cursor: pointer; width: fit-content; padding: 5px 0 }
@@ -130,9 +131,10 @@ footer a { color: #34406b; text-underline-offset: 3px }
     <div class="actions">
       <a hidden id="play" class="button primary">Open my challenge <span class="arrow" aria-hidden="true">→</span></a>
       <a id="store" class="button primary" href="https://apps.apple.com/app/id6852739077">Get it on the App Store <span class="arrow" aria-hidden="true">↗</span></a>
+      <p id="install" hidden>New here? After installing, come back to this page and tap <strong>Open my challenge</strong>.</p>
       <details id="help" hidden>
         <summary>Need help opening your challenge?</summary>
-        <p>After installing, return here and tap <strong>Open my challenge</strong>. If that doesn’t work, copy the challenge and tap <strong>Paste</strong> on the home screen.</p>
+        <p>If the app didn’t open, copy the challenge and tap <strong>Paste</strong> on the home screen.</p>
         <button type="button" id="copy" class="button">Copy challenge</button>
         <p id="status" role="status"></p>
         <textarea hidden readonly id="manual" aria-label="Challenge to copy"></textarea>
@@ -153,7 +155,7 @@ const byID = id => document.getElementById(id);
 function showChallenge() {
   const payload = location.hash.slice(1);
   const valid = payload.length <= 8100 && /^c=[A-Za-z0-9_-]{1,8000}(&r=[0-9]+-[0-9]+)?(&g=[0-9]+-[0-9]+)?$/.test(payload);
-  byID('play').hidden = byID('help').hidden = !valid;
+  byID('play').hidden = byID('help').hidden = byID('install').hidden = !valid;
   byID('store').classList.toggle('primary', !valid);
   byID('help').open = false;
   byID('status').textContent = '';
